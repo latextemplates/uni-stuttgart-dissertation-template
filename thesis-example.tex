@@ -7,8 +7,8 @@
 % -*- coding:utf-8 mod:LaTeX -*-
 % Generated with generator-latex-template 2026.11.20 for latextemplates/uni-stuttgart-dissertation-template
 %
-% vvvvvvvv  Der Inhalt beginnt in Zeile 1404 (\begin{document}); das erste
-%           Kapitel (\subfileinclude{chapters-de/10 - einleitung}) wird in Zeile 1525 eingebunden.
+% vvvvvvvv  Der Inhalt beginnt in Zeile 1376 (\begin{document}); das erste
+%           Kapitel (\subfileinclude{chapters-de/10 - einleitung}) wird in Zeile 1497 eingebunden.
 %           Die Kapitel liegen im Verzeichnis "chapters-de".
 %           Alles darüber ist die Präambel: Dokumentklasse, Pakete und Einstellungen.
 
@@ -20,6 +20,7 @@
   twoside,  % die Dissertation wird als Buch gedruckt: der innere Rand ist schmaler als der äußere, daher wechselt der Text zwischen linken und rechten Seiten
   DIV=calc,
   headings=small,
+  chapterprefix=true,  % „Kapitel N“ in einer eigenen Zeile über dem Kapiteltitel
   bibliography=totoc,
   captions=tableheading,  % table captions are set above the table: put the space between caption and table, not above the caption
   % idxtotoc,   % Index ins Inhaltsverzeichnis
@@ -344,25 +345,11 @@
 \pagestyle{scrheadings}
 \clearmainofpairofpagestyles
 
-% KOMA convention: \markboth sets the chapter (left mark) and clears the section (right mark),
-% so the start of a chapter never shows the previous chapter's last section or the table of contents.
-% \markright sets the section only.
-\newcommand{\setchapterfooter}[1]{%
-  \def\mydummy{#1}
-  \renewcommand{\chaptermark}[1]{%
-    \markboth{\textbf{\thechapter}~|~\mydummy}{}}
-}
-
-\newcommand{\resetchapterfooter}{%
-  \renewcommand{\chaptermark}[1]{%
-    \markboth{\textbf{\thechapter}~|~##1}{}}
-}
-
-\renewcommand{\chaptermark}[1]{%
-  \markboth{\textbf{\thechapter}~|~#1}{}}
-
-\renewcommand{\sectionmark}[1]{%
-  \markright{\textbf{\thesection}~|~#1}}
+% Chapter and section in the footer, e.g., "3 | Related Work"; a chapter start clears the section.
+% For a shorter footer than the chapter title: \chapter[head=Short title]{Long title}
+\automark[section]{chapter}
+\renewcommand*{\chaptermarkformat}{\textbf{\thechapter}~|~}
+\renewcommand*{\sectionmarkformat}{\textbf{\thesection}~|~}
 
 \ofoot[\pagemark]{\pagemark}
 % Document version in the (otherwise empty) header (see gitver below); empty when compiled without --shell-escape.
@@ -374,36 +361,21 @@
 % daniel's style for abstract (summary / abstract)
 \deftriplepagestyle{justpagenums}{}{}{}{}{}{\textbf{\thepage}}
 
-% Chapter heads: a small gray line "Chapter N", the title below, and a thin gray rule under it.
-% KOMA-Script's own interface: \chapterformat is used for numbered chapters only, so \chapter*,
-% \addchap, and the bibliography get the title (and the rule) alone.
+% Chapter heads: a small gray line "Chapter N" (class option chapterprefix=true), the title below, and a thin gray rule under it.
+% KOMA-Script sets the "Chapter N" line for numbered chapters only, so \chapter*, \addchap, and the bibliography get the title (and the rule) alone.
 \setkomafont{chapter}{\normalfont\huge\bfseries}
+\setkomafont{chapterprefix}{\normalfont\large\color{black!60}}
 \renewcommand*{\raggedchapter}{\raggedright}
-\renewcommand*{\chapterformat}{{\normalfont\large\color{black!60}\chapapp~\thechapter}}
-\makeatletter
-% The title is not hyphenated: it is set on as many lines as needed.
-\renewcommand*{\chapterlinesformat}[3]{%
-  \Ifstr{#1}{chapter}{%
-    \Ifstr{#2}{}{}{#2\par\nobreak\vspace{1ex}}%
-    {\hyphenpenalty=\@M\exhyphenpenalty=\@M #3}%
-    \par\nobreak\vspace{.6ex}{\color{black!30}\rule{\linewidth}{0.4pt}}%
-  }{\@hangfrom{#2}{#3}}}
-\makeatother
+\RedeclareSectionCommand[innerskip=1ex]{chapter}
+\newcommand*{\chapterrule}[1]{\nobreak\vspace{.6ex}{\color{black!30}\rule{\linewidth}{0.4pt}}\par}
+\AddtoDoHook{heading/endgroup/chapter}{\chapterrule}
 % Alternative: the number in a gray box with the rotated "Chapter" next to it, the title right-aligned below.
-% To use it, comment out the lines above and uncomment the following ones.
+% To use it, uncomment the following lines.
 % \setkomafont{chapter}{\normalfont\Huge\scshape\color{black}}
 % \renewcommand*{\raggedchapter}{\raggedleft}
 % \renewcommand*{\chapterformat}{%
 %   \rotatebox{90}{\makebox[2cm]{\resizebox{2.5cm}{!}{\normalfont\Large\scshape\ \chapapp}}}%
 %   \resizebox{!}{2.5cm}{\fboxsep=6pt\colorbox{black!40}{\fontsize{85}{100}\selectfont\sffamily\color{white}\thechapter}}}
-% \makeatletter
-% \renewcommand*{\chapterlinesformat}[3]{%
-%   \Ifstr{#1}{chapter}{%
-%     \Ifstr{#2}{}{}{#2\par\nobreak}%
-%     {\hyphenpenalty=\@M\exhyphenpenalty=\@M #3}%
-%     \par\nobreak\vspace{.6ex}{\color{black!30}\rule{\linewidth}{0.4pt}}%
-%   }{\@hangfrom{#2}{#3}}}
-% \makeatother
 
 \usepackage{graphicx}
 
