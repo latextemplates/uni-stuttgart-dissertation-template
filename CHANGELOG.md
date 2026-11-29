@@ -7,6 +7,11 @@ Versioning is done using [Calendar Versioning](https://calver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Chapter heads are set with KOMA-Script's own means (class option `chapterprefix=true`); a long chapter title may now be hyphenated, and the head starts slightly higher on the page.
+- A shorter footer for a chapter is set with `\chapter[head=Short title]{Long title}`; `\setchapterfooter` and `\resetchapterfooter` were removed.
+
 ### Fixed
 
 - In the table of contents and the lists of figures and tables, the page number is a link, too.
